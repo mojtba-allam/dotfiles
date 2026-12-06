@@ -11,11 +11,9 @@ if git diff --cached --quiet; then
   exit 0
 fi
 
-read -r -p "Commit and push aliases to GitHub? [y/N] " ans
-case "$ans" in
-  y|Y|yes|YES)
-    ;;
-  *)
+read -r -p "Commit and push aliases to GitHub? [Y/n] " ans
+case "${ans:-Y}" in
+  n|N|no|NO)
     git restore --staged bash_aliases
     echo "Skipped GitHub push."
     exit 0
