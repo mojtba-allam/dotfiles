@@ -33,3 +33,4 @@ locate() {
     sudo updatedb && command locate "$@"
 }
 ####################Aliases####################
+# keep-a-copy-test
