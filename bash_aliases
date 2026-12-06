@@ -1,4 +1,7 @@
 ####################Aliases####################
+# Drop stale aliases so functions/this alias can load in an old terminal.
+unalias newalias cd locate 2>/dev/null || true
+
 alias freebuff="cd /home/panda/Downloads/squashfs-root ; ./AppRun"
 alias cls="clear"
 alias qaz="curl wttr.in/Qazvin?format=3"
@@ -18,13 +21,7 @@ alias work="cd /media/panda/D/work"
 alias pingir='/home/panda/scripts/network-split-tunnel/network-split-tunnel.sh test'
 alias pip=pip3
 alias python=python3
-
-newalias() {
-  "${EDITOR:-nano}" "$HOME/.bash_aliases"
-  # shellcheck disable=SC1090
-  source "$HOME/.bashrc"
-  "$HOME/scripts/dotfiles/push-aliases.sh"
-}
+alias newalias='${EDITOR:-nano} ~/.bash_aliases && source ~/.bashrc && ~/scripts/dotfiles/push-aliases.sh'
 
 cd() {
     builtin cd "$@" && ls
